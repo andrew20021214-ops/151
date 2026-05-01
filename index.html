@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VanillaCraft — Ламповое выживание</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Vanilla<span>Craft</span></div>
+            <div class="ip-box" onclick="copyIP()">
+                <span id="server-ip">vanillacraft.mineserver.xyz</span>
+                <i class="fas fa-copy"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="container header-content" data-aos="fade-up">
+            <h1>Добро пожаловать на <br><span>VanillaCraft</span></h1>
+            <p>Уютный ванильный сервер для тех, кто ценит настоящее выживание без лишних плагинов и гриферства.</p>
+            <div class="header-btns">
+                <button class="btn btn-primary" onclick="showSurvey()">Создать заявку</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">О сервере</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="container">
+        <div class="grid">
+            <div class="card" data-aos="fade-right">
+                <i class="fas fa-leaf"></i>
+                <h3>Чистая ванилла</h3>
+                <p>Никаких приватов, только доверие и дружное комьюнити.</p>
+            </div>
+            <div class="card" data-aos="fade-up">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Защита от грифа</h3>
+                <p>Белый список и строгий отбор игроков обеспечивают комфортную игру.</p>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <i class="fas fa-users"></i>
+                <h3>Комьюнити</h3>
+                <p>Встречайтесь на стримах andrewfatality1 и impol218 прямо в игре!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Modal -->
+    <div id="survey-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Подача заявки</h2>
+                <button class="close-btn" onclick="hideSurvey()">&times;</button>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <div id="survey-container">
+                <!-- Questions will be injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+</body>
+</html>
